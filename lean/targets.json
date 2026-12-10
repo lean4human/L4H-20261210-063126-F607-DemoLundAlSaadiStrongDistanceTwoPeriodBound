@@ -24,6 +24,30 @@
           "value": "这个上界若成立，就能仅用顶点数控制连通周期图首次返回到其同构类所需的迭代次数。"
         }
       },
+      "review": {
+        "boundary_cases": "Index one in the paper is the input, at zero iterations. Returns start at one iteration. The definition assigns zero when all positive iterations fail to return, and the connected singleton is included.",
+        "correspondence": {
+          "conclusion": "The strong period, coerced to an integer, is at most the integer vertex count minus three.",
+          "correspondence": "Lean uses SimpleGraph.edist for the edge criterion, function iteration for the source sequence, ≃g for ordinary graph isomorphism, and Nat.find for the least positive return.",
+          "definitions": "Preliminaries gives exact geodesic distance on the same vertices and starts at index one. Definition 1 on pp. 2–3 takes the first ordinary isomorphism return and assigns zero when there is none.",
+          "hypotheses": "The initial graph is finite, simple, undirected and connected. Distance-two iterations act on arbitrary simple graphs over the chosen vertex set, including disconnected ones.",
+          "reviewer": "site-review-Hr-dqH648TMHdzuJf1RHBVc6iRDBHtO31SZlXIDoJVc",
+          "scope": "The proposition covers all finite orders admitted by connectedness and retains the direction of the authors’ universal inequality. The supplied Lean solution invokes the upstream proof of its negation.",
+          "source_statement": "Conjecture 1 in §4 on p. 11 asserts the strong-period upper bound for every connected graph in the finite simple undirected setting of the paper."
+        },
+        "dependencies": "The target imports Mathlib for simple graphs, extended distance and graph isomorphism. The cited TrureTuring theorem appears in the solution file after importing the frozen target.",
+        "domains": "A finite vertex set is represented by a type with a Fintype instance. Graphs on that type are simple and undirected. The return count is natural and the inequality is integral.",
+        "evidence": {
+          "audit_sha256": "aff2dd739a68fd5ca537784a877064b000c2316293cebb2f161212662e94cf6b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e65555b48b65fed22200275acab50af5e233f09dc4f01e46f754522e19108f6e"
+        },
+        "nonvacuity": "The connected graph on one vertex inhabits the stated hypotheses. The supplied upstream declaration uses this instance, whose least positive return is one.",
+        "preparer": "site-publication-5c0efa59b9f0cc0e2e0d220bde5170fceef0213c",
+        "reviewer": "site-review-Hr-dqH648TMHdzuJf1RHBVc6iRDBHtO31SZlXIDoJVc",
+        "source_sha256": "7868c1514c87625883bb1aa12975f137a957ba7a27a5b90fde7f76de3ee1259b",
+        "target_digest": "78aadb9cb645d1d3780f13f1731f1a55722e3b1ace34caf6a8ef2ee4261054a0"
+      },
       "source": {
         "authors": [
           "Gregory Demo",
@@ -36,7 +60,7 @@
         "revision": "5c0efa59b9f0cc0e2e0d220bde5170fceef0213c",
         "sha256": "7868c1514c87625883bb1aa12975f137a957ba7a27a5b90fde7f76de3ee1259b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "78aadb9cb645d1d3780f13f1731f1a55722e3b1ace34caf6a8ef2ee4261054a0"
     }
   }
