@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-063126-F607-DemoLundAlSaadiStrongDistanceTwoPeriodBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite simple undirected graph $G=(V,E)$, let $D_2(G)$ be the graph on $V$ in which two vertices are adjacent exactly when their shortest-path distance in $G$ is $2$. Vertices in different components have infinite distance. Let $D_2^t(G)$ denote $t$ applications of this operator, with $D_2^0(G)=G$. Define $\\rho^2(G)$ as the least positive integer $t$ for which $D_2^t(G)\\cong G$ by ordinary graph isomorphism, and set $\\rho^2(G)=0$ if there is no such $t$.\n\nConjecture 1 asserts that every finite connected simple graph $G=(V,E)$ satisfies\n\n$$\n\\rho^2(G)\\le |V|-3.\n$$\n\nThe inequality is in $\\mathbb{Z}$.",
+          "title": "Demo–Lund–Al-saadi Conjecture 1 on the strong period of the distance-two operator",
+          "value": "The proposed bound would control the first return time of a periodic connected graph up to isomorphism using only its number of vertices."
+        },
+        "zh": {
+          "statement": "设 $G=(V,E)$ 是有限无向简单图。令 $D_2(G)$ 为顶点集仍为 $V$ 的图，其中两顶点相邻当且仅当它们在 $G$ 中的最短路距离恰为 $2$。不同连通分量中的顶点之间距离为无穷大。记 $D_2^t(G)$ 为该算子迭代 $t$ 次得到的图，并令 $D_2^0(G)=G$。定义 $\\rho^2(G)$ 为使 $D_2^t(G)\\cong G$ 成立的最小正整数 $t$，其中 $\\cong$ 表示通常的图同构。若不存在这样的 $t$，则令 $\\rho^2(G)=0$。\n\n猜想 1 断言，每个有限连通简单图 $G=(V,E)$ 都满足\n\n$$\n\\rho^2(G)\\le |V|-3.\n$$\n\n不等式在整数 $\\mathbb{Z}$ 中比较。",
+          "title": "Demo、Lund 与 Al-saadi 关于距离二算子强周期上界的猜想 1",
+          "value": "这个上界若成立，就能仅用顶点数控制连通周期图首次返回到其同构类所需的迭代次数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gregory Demo",
+          "David Lund",
+          "Oleksiy Al-saadi"
+        ],
+        "locator": "§4, Conjecture 1, p. 11. See Preliminaries and Definition 1, pp. 2–3, for the operator and the strong periodicity number. Printed and PDF page numbers agree.",
+        "path": "README.md",
+        "prior_credit": "Demo, Lund and Al-saadi posed Conjecture 1 and reported finite computations for (n,2)-ear graphs. Erickson et al. had established the fixed-point and period facts for the one-vertex graph. TrureTuring’s cited fixed declaration formally refutes the complete universal inequality using that graph.",
+        "revision": "5c0efa59b9f0cc0e2e0d220bde5170fceef0213c",
+        "sha256": "7868c1514c87625883bb1aa12975f137a957ba7a27a5b90fde7f76de3ee1259b"
+      },
+      "state": "preparing",
+      "target_digest": "78aadb9cb645d1d3780f13f1731f1a55722e3b1ace34caf6a8ef2ee4261054a0"
+    }
+  }
 }
