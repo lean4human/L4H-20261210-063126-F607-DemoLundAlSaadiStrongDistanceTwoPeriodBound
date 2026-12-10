@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The initial graph is finite, simple, undirected and connected. All orders allowed by connectedness are included.",
+      "id": "graph-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] (G : SimpleGraph V), G.Connected →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $D_2(G)$ be the graph on $V$ in which two vertices are adjacent exactly when their shortest-path distance in $G$ is $2$. Vertices in different components have infinite distance.",
+      "id": "distance-two",
+      "lean_fragment": "noncomputable def DemoStrongPeriodBoundTarget.distanceTwo {V : Type*} (G : SimpleGraph V) : SimpleGraph V where\n  Adj u v := G.edist u v = 2\n  symm.symm u v h := by\n    rw [SimpleGraph.edist_comm]\n    exact h\n  loopless.irrefl v := by simp",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $D_2^t(G)$ denote $t$ applications of this operator, with $D_2^0(G)=G$.",
+      "id": "iteration",
+      "lean_fragment": "  0 < t ∧ Nonempty ((DemoStrongPeriodBoundTarget.distanceTwo^[t]) G ≃g G)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $\\rho^2(G)$ as the least positive integer $t$ for which $D_2^t(G)\\cong G$ by ordinary graph isomorphism",
+      "id": "positive-return",
+      "lean_fragment": "def DemoStrongPeriodBoundTarget.PositiveReturn {V : Type*} (G : SimpleGraph V) (t : ℕ) : Prop :=\n  0 < t ∧ Nonempty ((DemoStrongPeriodBoundTarget.distanceTwo^[t]) G ≃g G)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $\\rho^2(G)$ as the least positive integer $t$ for which $D_2^t(G)\\cong G$ by ordinary graph isomorphism, and set $\\rho^2(G)=0$ if there is no such $t$.",
+      "id": "least-return-and-zero",
+      "lean_fragment": "noncomputable def DemoStrongPeriodBoundTarget.strongPeriod {V : Type*} (G : SimpleGraph V) : ℕ := by\n  classical\n  exact if h : ∃ t, DemoStrongPeriodBoundTarget.PositiveReturn G t then Nat.find h else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Conjecture 1 asserts that every finite connected simple graph $G=(V,E)$ satisfies\n\n$$\n\\rho^2(G)\\le |V|-3.\n$$\n\nThe inequality is in $\\mathbb{Z}$.",
+      "id": "integer-upper-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] (G : SimpleGraph V), G.Connected →\n    (DemoStrongPeriodBoundTarget.strongPeriod G : ℤ) ≤ (Fintype.card V : ℤ) - 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5c0efa59b9f0cc0e2e0d220bde5170fceef0213c",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target gives the exact distance-two operator, the least positive isomorphism return with its zero convention, and the integer bound across finite connected simple graphs.",
+      "credit": "Gregory Demo, David Lund and Oleksiy Al-saadi posed Conjecture 1. TrureTuring supplies a formal refutation of the full assertion. The source dossier credits Erickson et al. for the earlier singleton-period and edgeless fixed-point facts.",
+      "motivation": "The conjecture asks whether vertex count alone bounds the first isomorphism return under repeated exact distance-two operations on connected graphs.",
+      "statement": "For a finite simple undirected graph $G=(V,E)$, let $D_2(G)$ be the graph on $V$ in which two vertices are adjacent exactly when their shortest-path distance in $G$ is $2$. Vertices in different components have infinite distance. Let $D_2^t(G)$ denote $t$ applications of this operator, with $D_2^0(G)=G$. Define $\\rho^2(G)$ as the least positive integer $t$ for which $D_2^t(G)\\cong G$ by ordinary graph isomorphism, and set $\\rho^2(G)=0$ if there is no such $t$.\n\nConjecture 1 asserts that every finite connected simple graph $G=(V,E)$ satisfies\n\n$$\n\\rho^2(G)\\le |V|-3.\n$$\n\nThe inequality is in $\\mathbb{Z}$.",
+      "title": "Demo–Lund–Al-saadi Conjecture 1 on the strong period of the distance-two operator"
+    },
+    "zh": {
+      "contribution": "Lean 表述明确给出精确距离二算子、最小正次同构返回、无返回时取零的约定，以及对所有有限连通简单图的整数上界。",
+      "credit": "Gregory Demo、David Lund 与 Oleksiy Al-saadi 提出猜想 1。TrureTuring 提供全称命题的形式化否证。题源档案将此前的无边图不动点及单顶点图周期事实归于 Erickson 等人。",
+      "motivation": "原文猜想问，能否只用顶点数控制连通图在精确距离二算子下首次返回其同构类所需的迭代次数。",
+      "statement": "设 $G=(V,E)$ 是有限无向简单图。令 $D_2(G)$ 为顶点集仍为 $V$ 的图，其中两顶点相邻当且仅当它们在 $G$ 中的最短路距离恰为 $2$。不同连通分量中的顶点之间距离为无穷大。记 $D_2^t(G)$ 为该算子迭代 $t$ 次得到的图，并令 $D_2^0(G)=G$。定义 $\\rho^2(G)$ 为使 $D_2^t(G)\\cong G$ 成立的最小正整数 $t$，其中 $\\cong$ 表示通常的图同构。若不存在这样的 $t$，则令 $\\rho^2(G)=0$。\n\n猜想 1 断言，每个有限连通简单图 $G=(V,E)$ 都满足\n\n$$\n\\rho^2(G)\\le |V|-3.\n$$\n\n不等式在整数 $\\mathbb{Z}$ 中比较。",
+      "title": "Demo、Lund 与 Al-saadi 关于距离二算子强周期上界的猜想 1"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-063126-F607-DemoLundAlSaadiStrongDistanceTwoPeriodBound",
+  "review_scope": {
+    "boundary_cases": "Index one in the paper is the input, at zero iterations. Returns start at one iteration. The definition assigns zero when all positive iterations fail to return, and the connected singleton is included.",
+    "correspondence": {
+      "conclusion": "The strong period, coerced to an integer, is at most the integer vertex count minus three.",
+      "correspondence": "Lean uses SimpleGraph.edist for the edge criterion, function iteration for the source sequence, ≃g for ordinary graph isomorphism, and Nat.find for the least positive return.",
+      "definitions": "Preliminaries gives exact geodesic distance on the same vertices and starts at index one. Definition 1 on pp. 2–3 takes the first ordinary isomorphism return and assigns zero when there is none.",
+      "hypotheses": "The initial graph is finite, simple, undirected and connected. Distance-two iterations act on arbitrary simple graphs over the chosen vertex set, including disconnected ones.",
+      "reviewer": "site-review-Hr-dqH648TMHdzuJf1RHBVc6iRDBHtO31SZlXIDoJVc",
+      "scope": "The proposition covers all finite orders admitted by connectedness and retains the direction of the authors’ universal inequality. The supplied Lean solution invokes the upstream proof of its negation.",
+      "source_statement": "Conjecture 1 in §4 on p. 11 asserts the strong-period upper bound for every connected graph in the finite simple undirected setting of the paper."
+    },
+    "dependencies": "The target imports Mathlib for simple graphs, extended distance and graph isomorphism. The cited TrureTuring theorem appears in the solution file after importing the frozen target.",
+    "domains": "A finite vertex set is represented by a type with a Fintype instance. Graphs on that type are simple and undirected. The return count is natural and the inequality is integral.",
+    "nonvacuity": "The connected graph on one vertex inhabits the stated hypotheses. The supplied upstream declaration uses this instance, whose least positive return is one.",
+    "preparer": "site-publication-5c0efa59b9f0cc0e2e0d220bde5170fceef0213c",
+    "reviewer": "site-review-Hr-dqH648TMHdzuJf1RHBVc6iRDBHtO31SZlXIDoJVc",
+    "source_sha256": "7868c1514c87625883bb1aa12975f137a957ba7a27a5b90fde7f76de3ee1259b",
+    "target_digest": "78aadb9cb645d1d3780f13f1731f1a55722e3b1ace34caf6a8ef2ee4261054a0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gregory Demo",
+      "David Lund",
+      "Oleksiy Al-saadi"
+    ],
+    "locator": "§4, Conjecture 1, p. 11. See Preliminaries and Definition 1, pp. 2–3, for the operator and the strong periodicity number. Printed and PDF page numbers agree.",
+    "path": "README.md",
+    "prior_credit": "Demo, Lund and Al-saadi posed Conjecture 1 and reported finite computations for (n,2)-ear graphs. Erickson et al. had established the fixed-point and period facts for the one-vertex graph. TrureTuring’s cited fixed declaration formally refutes the complete universal inequality using that graph.",
+    "revision": "5c0efa59b9f0cc0e2e0d220bde5170fceef0213c",
+    "sha256": "7868c1514c87625883bb1aa12975f137a957ba7a27a5b90fde7f76de3ee1259b"
+  },
+  "source_digest": "7868c1514c87625883bb1aa12975f137a957ba7a27a5b90fde7f76de3ee1259b",
+  "sources": {
+    "README.md": {
+      "sha256": "7868c1514c87625883bb1aa12975f137a957ba7a27a5b90fde7f76de3ee1259b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Exact shortest distance two, also defined when the input graph is disconnected. -/\nnoncomputable def DemoStrongPeriodBoundTarget.distanceTwo {V : Type*} (G : SimpleGraph V) : SimpleGraph V where\n  Adj u v := G.edist u v = 2\n  symm.symm u v h := by\n    rw [SimpleGraph.edist_comm]\n    exact h\n  loopless.irrefl v := by simp\n\n/-- A positive return to the initial graph up to graph isomorphism. -/\ndef DemoStrongPeriodBoundTarget.PositiveReturn {V : Type*} (G : SimpleGraph V) (t : ℕ) : Prop :=\n  0 < t ∧ Nonempty ((DemoStrongPeriodBoundTarget.distanceTwo^[t]) G ≃g G)\n\n/-- The least positive isomorphism return, or zero when there is no return.\nThe source index is `f = t + 1`, since its first graph has index one. -/\nnoncomputable def DemoStrongPeriodBoundTarget.strongPeriod {V : Type*} (G : SimpleGraph V) : ℕ := by\n  classical\n  exact if h : ∃ t, DemoStrongPeriodBoundTarget.PositiveReturn G t then Nat.find h else 0\n\n/-- The complete universal integer bound of Demo--Lund--Al-saadi, Conjecture 1.\nThe vertex universe is fixed, and no lower bound on cardinality is imposed. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] (G : SimpleGraph V), G.Connected →\n    (DemoStrongPeriodBoundTarget.strongPeriod G : ℤ) ≤ (Fintype.card V : ℤ) - 3\n",
+    "state": "preparing",
+    "target_digest": "78aadb9cb645d1d3780f13f1731f1a55722e3b1ace34caf6a8ef2ee4261054a0"
+  },
+  "target_id": "proposition"
+}

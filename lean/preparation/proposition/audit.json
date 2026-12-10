@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The universal domain includes each order admitted by connectedness, including the singleton used by the cited refutation.",
+      "clause": "graph-domain",
+      "conclusion": "For every graph with that hypothesis the proposition asserts the original upper bound.",
+      "definitions": "Fintype gives the finite vertex count and SimpleGraph gives symmetric, loop-free adjacency on the vertex type.",
+      "dependencies": "The graph type, finite cardinality and connectedness predicate come from Mathlib.",
+      "hypotheses": "G.Connected is the antecedent for the original graph, matching connectedness in Conjecture 1.",
+      "nonvacuity": "The one-vertex simple graph is connected, so the universal implication has an eligible instance.",
+      "quantifiers": "The proposition universally quantifies the vertex type, its Fintype instance and every simple graph on that type.",
+      "scope_and_credit": "The input scope follows Preliminaries and the authors’ universal statement in §4, Conjecture 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pairs in different components have infinite extended distance and create no edge. Diagonal distances are zero.",
+      "clause": "distance-two",
+      "conclusion": "A pair becomes an edge exactly when its shortest path in the input graph has length two.",
+      "definitions": "The output adjacency is precisely G.edist u v = 2 on the same type, implementing exact shortest-path distance.",
+      "dependencies": "Mathlib supplies extended distance and its symmetry. The loopless proof uses the zero distance on the diagonal.",
+      "hypotheses": "The distance-two operator accepts any simple graph, which allows disconnected intermediate iterates.",
+      "nonvacuity": "The edge predicate is defined on all vertex pairs, including the diagonal and pairs in disconnected inputs.",
+      "quantifiers": "The definition applies to every simple graph on the vertex type and to each pair of its vertices.",
+      "scope_and_credit": "The operator is the authors’ Preliminaries construction specialized to distance parameter two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zeroth iterate is the input graph and corresponds to source index one, prior to the positive-return search.",
+      "clause": "iteration",
+      "conclusion": "The source sequence at index f gives the graph obtained after f minus one applications, up to graph isomorphism.",
+      "definitions": "Function iteration applies the distance-two operation t times, keeping the graph type fixed throughout.",
+      "dependencies": "This step uses Lean function iteration and the preceding distanceTwo definition.",
+      "hypotheses": "Every iterate is defined on the same vertex type, including when applying the operator to a disconnected graph.",
+      "nonvacuity": "The zeroth iterate and every positive iterate exist because the operation is defined for every simple graph.",
+      "quantifiers": "Iteration is indexed by a natural count t. The return predicate requires t to be positive.",
+      "scope_and_credit": "The index translation follows the authors’ convention in Preliminaries and Definition 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict positivity conjunct excludes t = 0 from the return test.",
+      "clause": "positive-return",
+      "conclusion": "A positive return occurs when the t-th iterate is isomorphic to the original graph.",
+      "definitions": "Nonempty of the graph isomorphism type records existence of an ordinary isomorphism to the starting graph.",
+      "dependencies": "This test uses function iteration, Nonempty and Mathlib’s SimpleGraph isomorphism type.",
+      "hypotheses": "The tested graph is the t-th iterate on the same vertex type. The isomorphism may permute vertices.",
+      "nonvacuity": "At t = 1 the fixed singleton has an identity isomorphism, as shown by the cited upstream declaration.",
+      "quantifiers": "The return test is stated for each natural t and is satisfied only at a positive iteration count.",
+      "scope_and_credit": "Definition 1 uses ordinary isomorphism for strong periodicity and separately defines label-preserving weak periodicity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The branch without a return gives zero, and a first return at one iteration produces period one.",
+      "clause": "least-return-and-zero",
+      "conclusion": "The resulting natural number is the source strong-period number, with f minus one corresponding to the number of iterations.",
+      "definitions": "Nat.find extracts the least positive isomorphism return when one exists, and the other branch assigns zero.",
+      "dependencies": "The definition uses the earlier return predicate, classical decidability for the existence test, and Nat.find.",
+      "hypotheses": "The branch condition is precisely existence of a positive return. The universal bound imposes connectedness on the input graph.",
+      "nonvacuity": "The upstream singleton has a return at one iteration, so its period uses the branch whose witness is minimized.",
+      "quantifiers": "For each simple graph the conditional checks existence of a natural count satisfying the positive-return predicate.",
+      "scope_and_credit": "The least return and the zero convention follow the authors’ Definition 1 on pp. 2–3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The right side is negative for the singleton. The integer interpretation preserves that value in the printed inequality.",
+      "clause": "integer-upper-bound",
+      "conclusion": "The strong period is on the left of ≤, and the integer vertex cardinality minus three is on the right.",
+      "definitions": "Lean coerces the natural period and natural vertex cardinality into the integers before the subtraction.",
+      "dependencies": "The frozen claim uses Mathlib and its own period definition. The separate solution applies the fixed TrureTuring declaration.",
+      "hypotheses": "Connectedness is the sole graph predicate in the antecedent and imposes no additional minimum order.",
+      "nonvacuity": "The upstream result refutes the comparison for the connected singleton, where the left side is one and the right side is minus two.",
+      "quantifiers": "The integer comparison follows the universal binders for the finite vertex type and each connected simple graph on it.",
+      "scope_and_credit": "Demo, Lund and Al-saadi posed the positive universal bound. The fixed TrureTuring theorem supplies the formal disproof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e65555b48b65fed22200275acab50af5e233f09dc4f01e46f754522e19108f6e",
+  "repository": "lean4human/L4H-20261210-063126-F607-DemoLundAlSaadiStrongDistanceTwoPeriodBound",
+  "reviewer_operation": "site-review-Hr-dqH648TMHdzuJf1RHBVc6iRDBHtO31SZlXIDoJVc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Lean target cover the finite simple undirected graph domain, initial connectedness, the same-vertex exact distance-two operation, the iteration index, the first positive ordinary isomorphism return, the zero convention, and the integer inequality. These exhaust the definition and assertion used by Conjecture 1. The source presents the assertion as a conjecture, supplies finite ear-graph simulations and discusses a disconnected example. The existing TrureTuring result addresses the negation of the whole frozen claim.",
+  "source_digest": "7868c1514c87625883bb1aa12975f137a957ba7a27a5b90fde7f76de3ee1259b",
+  "target_id": "proposition"
+}
